@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.RawMaterials"
+             BackgroundColor="#E7F2F4">
+    
+    <VerticalStackLayout
+        Margin="30,10"
+        Spacing="10">
+        <Grid
+            Margin="-30,-10"
+            BackgroundColor="LightSteelBlue"
+            ColumnDefinitions="*,Auto">
+            <HorizontalStackLayout
+                Padding="10,0"
+                Spacing="1"
+                Grid.Column="0">
+
+                <Button
+                    Text="Production Orders"
+                    Clicked="OnProductionOrdersClicked"
+                    BackgroundColor="LightBlue"
+                />
+                <Button
+                    Margin="5,0"
+                    Text="Raw Materials"
+                    Clicked="OnRawMaterialsClicked"
+                    BackgroundColor="LightBlue"
+                />
+                <Button
+                    Margin="5,0"
+                    Text="Shipping"
+                    Clicked="OnShippingClicked"
+                    BackgroundColor="LightBlue"
+                />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto"
+                Margin="0,0,15,0"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Grid.Column="1">
+
+                <Border
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="DarkBlue"
+                    Padding="5,0">
+                    <Label
+                        VerticalOptions="Center"
+                        x:Name="SalesPersonName"
+                        Text="PlaceHolder"
+                        TextColor="White"
+                        Padding="5,0"
+                        FontAttributes="Bold"
+                    />
+                </Border>
+
+                <Picker
+                    x:Name="SettingPicker"
+                    TextColor="Transparent"
+                    BackgroundColor="Transparent"
+                    SelectedIndexChanged="OnProfileClicked"
+                    >
+                    <Picker.Items>
+                        <x:String>Profile</x:String>
+                        <x:String>Settings</x:String>
+                        <x:String>Logout</x:String>
+                    </Picker.Items>
+                </Picker>
+
+            </Grid>
+
+        </Grid>
+
+        <Label
+            Text="Raw Materials"
+            FontSize="Large"
+            TextColor="Black"
+            FontAttributes="Bold"
+        />
+
+        <Line
+            Margin="0,-10,0,0"
+            Stroke="Black"
+            StrokeThickness="1"
+            x:Name="SeparatorLine"
+            X1="0"
+        />
+
+        <Grid
+            RowSpacing="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="3*" />
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+            
+            <VerticalStackLayout
+                Grid.Row="0"
+                Padding="20"
+                BackgroundColor="White"
+                SafeAreaEdges="All">
+
+                <Label
+                    Text="Raw Materials List"
+                    FontSize="Medium"
+                    TextColor="Black"
+                />
+
+                <HorizontalStackLayout
+                    Spacing="10">
+                    <Border
+                        Stroke="Black"
+                        MinimumWidthRequest="200"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1">
+                        <Entry
+                            x:Name="SearchEntry"
+                            TextColor="Black"
+                            PlaceholderColor="Gray"
+                            Placeholder="Search..."
+                            BackgroundColor="White"
+                    />
+                    </Border>
+                    <Button
+                        Text="Search"
+                        BackgroundColor="Orange"
+                        Clicked="OnSearchClicked"
+                />
+                </HorizontalStackLayout>
+
+                <Grid
+                    Margin="0,10,0,0"
+                    BackgroundColor="LightSteelBlue"
+                    Padding="0,5"
+                    ColumnSpacing="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Material ID"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Grid.Column="0"
+                    />
+
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Material Name"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        FontSize="14"
+                        Grid.Column="1"
+                    />
+
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Stock"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        FontSize="14"
+                        Grid.Column="2"
+                    />
+
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="QuantityChanged"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        FontSize="14"
+                        Grid.Column="3"
+                    />
+
+                </Grid>
+                <CollectionView
+                    ItemsSource="{Binding RawMaterailsDetails}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                            ColumnSpacing="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Material_ID]}"
+                                    TextColor="Black"
+                                    VerticalOptions="Center"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Grid.Column="0"
+                                />
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Material_Name]}"
+                                    TextColor="Black"
+                                    VerticalOptions="Center"
+                                    FontSize="14"
+                                    Grid.Column="1"
+                                />
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Quantity]}"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    VerticalOptions="Center"
+                                    Grid.Column="2"
+                                />
+
+                                <Entry
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [requestedMaterial]}"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    VerticalOptions="Center"
+                                    Grid.Column="3"
+                                />
+                                <VerticalStackLayout
+                                    Grid.Column="4">
+                                    <Button
+                                        Grid.Column="4"
+                                        Text="Request"
+                                        BackgroundColor="LightBlue"
+                                        Clicked="OnRequested"
+                                    />
+                                    <Button
+                                        Grid.Column="4"
+                                        Text="Request"
+                                        BackgroundColor="LightBlue"
+                                        Clicked="OnAdded"
+                                    />
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Row="1"
+                Padding="20"
+                BackgroundColor="White"
+                SafeAreaEdges="All">
+                <Label
+                    Text="Alert"
+                    FontSize="Medium"
+                    TextColor="Black"
+                />
+
+                <Grid
+                    Margin="0,10,0,0"
+                    BackgroundColor="LightSteelBlue"
+                    Padding="0,5"
+                    ColumnSpacing="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Material ID"
+                        TextColor="Black"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Grid.Column="0"
+                    />
+
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Material Name"
+                        FontAttributes="Bold"
+                        TextColor="Black"
+                        FontSize="14"
+                        Grid.Column="1"
+                    />
+
+                    <Label
+                    HorizontalOptions="Center"
+                    Text="Stock"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    FontSize="14"
+                    Grid.Column="2"
+                />
+
+                    <Label
+                    HorizontalOptions="Center"
+                    Text="Request"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    FontSize="14"
+                    Grid.Column="3"
+                />
+
+                </Grid>
+
+                <CollectionView
+                    ItemsSource="{Binding LowRawMaterailsDetails}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                ColumnSpacing="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Material_ID]}"
+                                    TextColor="Black"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Grid.Column="0"
+                                />
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Material_Name]}"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    Grid.Column="1"
+                                />
+
+                                <Label
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [Quantity]}"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    Grid.Column="2"
+                                />
+
+                                <Entry
+                                    HorizontalOptions="Center"
+                                    Text="{Binding [requestedMaterial]}"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    Grid.Column="3"
+                                />
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button
+                    Margin="0,10,0,0"
+                    Text="Request All"
+                    BackgroundColor="LightBlue"
+                    Clicked="OnRequestAllClicked"
+                    />
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.SplashScreen"
+             BackgroundColor="#E7F2F4">
+    <VerticalStackLayout
+        VerticalOptions="Center">
+
+        <Label
+            Text="POPS"
+            TextColor="Black"
+            FontAttributes="Bold"
+            FontFamily="League Gothic"
+            FontSize="48"
+            HorizontalTextAlignment="Center"
+        />
+
+        <Grid
+            Padding="10,0"
+            ColumnDefinitions="*,*"
+            x:Name="LoadingLocation">
+
+            <Label
+                Padding="0,20,0,0"
+                Text="Loading..."
+                TextColor="Black"
+                FontSize="18"
+                HorizontalTextAlignment="Start"
+                Grid.Column="0"
+            />
+
+            <Label
+                x:Name="PercentageLabel"
+                Padding="0,20,0,0"
+                Text=""
+                TextColor="Black"
+                FontSize="18"
+                HorizontalTextAlignment="End"
+                Grid.Column="1"
+            />
+
+        </Grid>
+        
+        <Border
+            Margin="5"
+            Stroke="Gray"
+            StrokeThickness="1"
+            Padding="1">
+
+            <Line
+                x:Name="LoadingLine"
+                Stroke="Black"
+                StrokeThickness="4"
+                X1="0"
+            />
+
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

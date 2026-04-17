@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.Shipping"
+            BackgroundColor="#E7F2F4">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Margin="30,10"
+            Spacing="10">
+            <Grid
+                Margin="-30,-10"
+                BackgroundColor="LightSteelBlue"
+                ColumnDefinitions="*,Auto">
+                <HorizontalStackLayout
+                    Padding="10,0"
+                    Spacing="1"
+                    Grid.Column="0">
+
+                    <Button
+                        Text="Production Orders"
+                        Clicked="OnProductionOrdersClicked"
+                        BackgroundColor="LightBlue"
+                    />
+                    <Button
+                        Margin="5,0"
+                        Text="Raw Materials"
+                        Clicked="OnRawMaterialsClicked"
+                        BackgroundColor="LightBlue"
+                    />
+                    <Button
+                        Margin="5,0"
+                        Text="Shipping"
+                        Clicked="OnShippingClicked"
+                        BackgroundColor="LightBlue"
+                    />
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,Auto"
+                    Margin="0,0,15,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Grid.Column="1">
+
+                    <Border
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="DarkBlue"
+                        Padding="5,0">
+                        <Label
+                            VerticalOptions="Center"
+                            x:Name="SalesPersonName"
+                            Text="PlaceHolder"
+                            TextColor="White"
+                            Padding="5,0"
+                            FontAttributes="Bold"
+                        />
+                    </Border>
+
+                    <Picker
+                        x:Name="SettingPicker"
+                        TextColor="Transparent"
+                        BackgroundColor="Transparent"
+                        SelectedIndexChanged="OnProfileClicked"
+                        >
+                        <Picker.Items>
+                            <x:String>Profile</x:String>
+                            <x:String>Settings</x:String>
+                            <x:String>Logout</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                </Grid>
+
+            </Grid>
+
+            <Label
+                Text="PRODUCTION"
+                FontSize="Large"
+                TextColor="Black"
+                FontAttributes="Bold"
+            />
+
+            <Line
+                Margin="0,-10,0,0"
+                Stroke="Black"
+                StrokeThickness="1"
+                x:Name="SeparatorLine"
+                X1="0"
+            />
+
+            <Grid
+                RowSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="3*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+
+                <VerticalStackLayout
+                    Grid.Row="0"
+                    Padding="20"
+                    BackgroundColor="White"
+                    SafeAreaEdges="All">
+
+                    <Label
+                        Text="SHIPMENT ITEM DETAILS"
+                        TextColor="Black"
+                        FontSize="Medium"
+                        FontAttributes="Bold"
+                    />
+
+                    <HorizontalStackLayout
+                        Margin="0,10"
+                        Spacing="10">
+                        <Border
+                            Stroke="Black"
+                            MinimumWidthRequest="200"
+                            StrokeShape="RoundRectangle 15"
+                            StrokeThickness="1">
+                            <Entry
+                                x:Name="ShippingSearchEntry"
+                                Placeholder="Enter the Order ID"
+                                TextColor="Black"
+                                BackgroundColor="White"
+                            />      
+                        </Border>
+                        <Button
+                            Text="Search"
+                            BackgroundColor="Orange"
+                            Clicked="OnShippingSearchClicked"
+                        />      
+                    </HorizontalStackLayout>
+
+                    <Grid
+                        BackgroundColor="LightSteelBlue">
+                        <Grid.Shadow>
+                            <Shadow 
+                                Brush="Black"
+                                Offset="5,5"
+                                Radius="10"
+                                Opacity="0.1" />
+                        </Grid.Shadow>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label
+                            Text="ShipmentId"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="0"
+                            />
+
+                        <Label
+                            Text="TrackingNo"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="1"
+                            />
+
+                        <Label
+                            Text="Carrier"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="2"
+                            />
+
+                        <Label
+                            Text="Shipment Date"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="3"
+                            />
+
+                        <Label
+                            Text="Weight in kg"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="4"
+                            />
+
+                        <Label
+                            Text="Address"
+                            FontSize="14"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            Grid.Column="5"
+                            />
+
+                    </Grid>
+
+                    <CollectionView
+                        ItemsSource="{Binding ShippingDetails}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    BackgroundColor="AliceBlue">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label
+                                        Text="{Binding [ShipmentId]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="0"
+                                        />
+
+                                    <Label
+                                        Text="{Binding [TrackingNo]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="1"
+                                        />
+
+                                    <Label
+                                        Text="{Binding [Carrier]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="2"
+                                        />
+
+                                    <Label
+                                        Text="{Binding [ShipmentDate]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="3"
+                                        />
+
+                                    <Label
+                                        Text="{Binding [Weight]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="4"
+                                        />
+
+                                    <Label
+                                        Text="{Binding [Address]}"
+                                        FontSize="14"
+                                        TextColor="Black"
+                                        HorizontalOptions="Center"
+                                        Grid.Column="5"
+                                        />
+
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    
+
+                </VerticalStackLayout>
+
+                <Grid
+                    Grid.Row="1"
+                    ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                
+                    <VerticalStackLayout
+                        Grid.Column="0"
+                        Padding="20"
+                        BackgroundColor="White"
+                        SafeAreaEdges="All">
+                
+                        <Label
+                            Text="To Be Shipped"
+                            FontSize="Medium"
+                            TextColor="Black"
+                            />
+
+                        <HorizontalStackLayout
+                            Spacing="10">
+                            <Border
+                                Stroke="Black"
+                                MinimumWidthRequest="200"
+                                StrokeShape="RoundRectangle 15"
+                                StrokeThickness="1">
+                                <Entry
+                                    x:Name="SearchEntry"
+                                    TextColor="Black"
+                                    Placeholder="Search..."
+                                    BackgroundColor="White"
+                                />
+                            </Border>
+                            <Button
+                                Text="Search"
+                                BackgroundColor="Orange"
+                                Clicked="OnSearchClicked"
+                            />
+                        </HorizontalStackLayout>
+
+                        <Grid
+                            Margin="0,10,0,0"
+                            BackgroundColor="LightSteelBlue"
+                            Padding="0,5"
+                            ColumnSpacing="5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Label
+                                Text="Order ID"
+                                FontSize="14"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                Grid.Column="0"
+                            />
+
+                            <Label
+                                Text="Customer ID"
+                                FontSize="14"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                Grid.Column="1"
+                            />
+
+                            <Label
+                                Text="Customer ID"
+                                FontSize="14"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                Grid.Column="2"
+                            />
+
+                            <Label
+                                Text="Address"
+                                FontSize="14"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                Grid.Column="3"
+                            />
+
+                        </Grid>
+
+                        <CollectionView
+                            ItemsSource="{Binding OrderDetails}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid
+                                        Margin="0,10,0,0"
+                                        BackgroundColor="LightSteelBlue"
+                                        Padding="0,5"
+                                        ColumnSpacing="5">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Label
+                                            Text="{Binding [OrderId]}"
+                                            FontSize="14"
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            Grid.Column="0"
+                                        />
+
+                                        <Label
+                                            Text="{Binding [CustomerId]}"
+                                            FontSize="14"
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            Grid.Column="1"
+                                        />
+
+                                        <Label
+                                            Text="{Binding [CustomerName]}"
+                                            FontSize="14"
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            Grid.Column="2"
+                                        />
+
+                                        <Label
+                                            Text="{Binding [Address]}"
+                                            FontSize="14"
+                                            TextColor="Black"
+                                            HorizontalOptions="Center"
+                                            Grid.Column="3"
+                                        />
+
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Padding="20"
+                        BackgroundColor="White"
+                        SafeAreaEdges="All">
+
+                        <Label
+                            Text="Shipping"
+                            FontSize="Medium"
+                            TextColor="Black"
+                            />
+
+                        <Grid
+                            Margin="0,0,0,10"
+                            ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Order No"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Entry
+                                        x:Name="OrderIDEntry"
+                                        TextColor="Black"
+                                    />
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Order Status"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Picker
+                                        x:Name="OrderStatusPicker"
+                                        TextColor="Black"
+                                        >
+                                        <Picker.Items>
+                                            <x:String>Shipped</x:String>
+                                            <x:String>Completed</x:String>
+                                            <x:String>Schedulled</x:String>
+                                        </Picker.Items>
+                                    </Picker>
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid
+                            Margin="0,0,0,10"
+                            ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Carrier"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Entry
+                                        x:Name="CarrierEntry"
+                                        TextColor="Black"
+                                    />
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Weight in kg"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Entry
+                                        x:Name="WeightEntry"
+                                        TextColor="Black"
+                                        />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid
+                            Margin="0,0,0,10"
+                            ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <VerticalStackLayout
+                                Grid.Column="0"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Shipping Id"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Entry
+                                        x:Name="ShippingIdEntry"
+                                        TextColor="Black"
+                                        />
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Margin="0,10"
+                                Spacing="5">
+
+                                <Label 
+                                    Text="Tracking Id"
+                                    TextColor="Black"
+                                    FontSize="14"
+                                    HorizontalTextAlignment="Center"
+                                />
+
+                                <Border
+                                    Stroke="Black"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 10">
+
+                                    <Entry
+                                        x:Name="TrackingIdEntry"
+                                        TextColor="Black"
+                                        />
+                                    
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+
+                        <Button
+                            Text="Update"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            BackgroundColor="Orange"
+                            Clicked="OnShippingUpdateClicked"
+                            />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Grid>
+            
+            
+            
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

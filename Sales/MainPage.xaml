@@ -1,0 +1,721 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:editors="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+             x:Class="POPS.MainPage"
+             BackgroundColor="#E7F2F4">
+
+
+    <ScrollView>
+        
+        <VerticalStackLayout
+            Padding="30,10"
+            Spacing="25">
+
+            <Grid
+                Margin="-30,-10"
+                ColumnDefinitions="*,*"
+                BackgroundColor="LightSteelBlue">
+                
+                <HorizontalStackLayout
+                    HorizontalOptions="Start"
+                    Grid.Column="0">
+                    <Button
+                        BorderColor="LightBlue"
+                        BorderWidth="1"
+                        Text="Order"
+                        Clicked="OnOrderClicked"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                    />
+
+                    <Button
+                        BorderColor="LightBlue"
+                        BorderWidth="1"
+                        Text="View Orders"
+                        Clicked="OnViewOrdersClicked"
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                    />
+                    
+                    <Button
+                        x:Name="EditOrderButton"
+                        BorderColor="LightBlue"
+                        BorderWidth="1"
+                        Text="Edit Order"
+                        Clicked="OnEditOrderClicked" 
+                        TextColor="Black"
+                        BackgroundColor="Transparent"
+                        IsVisible="False"
+                    />
+                </HorizontalStackLayout>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      Margin="0,0,15,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Grid.Column="1">
+                    
+                    <Border
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="DarkBlue"
+                        Padding="5,0">
+                        <Label
+                            VerticalOptions="Center"
+                            x:Name="SalesPersonName"
+                            Text="PlaceHolder"
+                            TextColor="White"
+                            Padding="5,0"
+                            FontAttributes="Bold"
+                        />
+                    </Border>
+                    
+                    <Picker
+                        x:Name="SettingPicker"
+                        TextColor="Transparent"
+                        BackgroundColor="Transparent"
+                        SelectedIndexChanged="OnProfileClicked"
+                        >
+                        <Picker.Items>
+                            <x:String>Profile</x:String>
+                            <x:String>Settings</x:String>
+                            <x:String>Logout</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    
+                    
+                </Grid>
+                
+
+            </Grid>
+
+            <Label
+                Grid.Column="0"
+                TextColor="Black"
+                Text="ORDER ENTRY (NEW ORDER)"
+                FontSize="32"
+            />
+
+            <Border 
+                BackgroundColor="Black" 
+                HeightRequest="1" 
+                HorizontalOptions="FillAndExpand" 
+            />
+
+            <Border
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="10"
+                StrokeShape="RoundRectangle 15"
+                Shadow="5,5,10,Gray">
+                
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Customer Information"
+                        TextColor="Black"
+                        FontSize="22"
+                    />
+
+                    <Grid
+                        ColumnSpacing="10">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+
+                            <Label
+                                Text="Customer Name"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="CustName"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                 />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+
+                            <Label
+                                Text="Email"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                 <Entry
+                                    x:Name="CustEmail"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                 />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2">
+
+                            <Label
+                                Text="Contact Number"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="CustPhone"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Grid
+                        ColumnSpacing="10">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+
+                            <Label
+                                Text="Address"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="CustAddress"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                 />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+
+                            <Label
+                                Text="Address Line 2"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                     x:Name="CustAddress2"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2">
+
+                            <Label
+                                Text="ZIP"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="CustZIP"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </VerticalStackLayout>
+                
+            </Border>
+
+            <Border
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="10"
+                StrokeShape="RoundRectangle 15"
+                Shadow="5,5,10,Gray">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Shipping Details"
+                        TextColor="Black"
+                        FontSize="22"
+                    />
+                    <HorizontalStackLayout Spacing="-10">
+                        <CheckBox
+                            x:Name="SameAsCustAddress"
+                            Color="Black"
+                        />
+                        <Label
+                            Text="Same as Customer Address"
+                            TextColor="Black"
+                            FontSize="16"
+                            VerticalOptions="Center"
+                        />
+                        
+                    </HorizontalStackLayout>
+
+                    <Grid
+                        ColumnSpacing="10">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0">
+
+                            <Label
+                                Text="Address"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="ShipAddress"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                 />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+
+                            <Label
+                                Text="Address Line 2"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                     x:Name="ShipAddress2"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2">
+
+                            <Label
+                                Text="ZIP"
+                                TextColor="Black"
+                                FontSize="18"
+                            />
+
+                            <Border
+                                StrokeThickness="1"
+                                Stroke="Gray"
+                                Padding="5"
+                                StrokeShape="RoundRectangle 10">
+
+                                <Entry
+                                    x:Name="ShipZIP"
+                                    TextColor="Black"
+                                    FontSize="16"
+                                    BackgroundColor="Transparent"
+                                />
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </VerticalStackLayout>
+                
+            </Border>
+
+            <Border
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="10"
+                StrokeShape="RoundRectangle 15"
+                Shadow="5,5,10,Gray">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        Text="Order Items"
+                        TextColor="Black"
+                        FontSize="22"
+                        Padding="0,0,0,10"
+                    />
+
+                    
+                    <Grid
+                        ColumnSpacing="10"
+                        BackgroundColor="#E7F2F4"
+                        Padding="10,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Label
+                            Grid.Column="0"
+                            Text="Product Name"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                        />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="SKU"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                            />
+
+                        <Label
+                            Grid.Column="2"
+                            Text="Quantity"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                        />
+
+                        <Label
+                            Grid.Column="3"
+                            Text="Unit Price"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                        />
+
+                        <Label
+                            Grid.Column="4"
+                            Text="Line Price"
+                            TextColor="Black"
+                            HorizontalOptions="Center"
+                        />
+
+                    </Grid>
+                    <ListView>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="5" ColumnDefinitions="*,*">
+
+                                    <Border>
+                                        <editors:SfAutocomplete 
+                                            x:Name="autocomplete"
+                                            Grid.Column="0"
+                                            ItemsSource="{Binding Product}"
+                                            DisplayMemberPath="ProductName" />
+                                    </Border>
+
+                                    <Label
+                                        Text="{Binding SKU}"
+                                        Grid.Column="1"
+                                        TextColor="Black"
+                                        FontSize="16"
+                                        HorizontalTextAlignment="Center"
+                                        VerticalTextAlignment="Center"
+                                    />
+
+                                    <Border
+                                        StrokeThickness="1"
+                                        Grid.Column="2"
+                                        Stroke="Gray"
+                                        Padding="5"
+                                        StrokeShape="RoundRectangle 10">
+                                        <Entry
+                                            Text="{Binding Quantity}"
+                                            TextColor="Black"
+                                            FontSize="16"
+                                            BackgroundColor="Transparent"
+                                            HorizontalTextAlignment="Center"
+                                            VerticalTextAlignment="Center"
+                                            />
+                                    </Border>
+
+                                    <Label
+                                        Text="{Binding UnitPrice, StringFormat='${0:F2}'}"
+                                        Grid.Column="3"
+                                        TextColor="Black"
+                                        FontSize="16"
+                                        HorizontalTextAlignment="End"
+                                        VerticalTextAlignment="Center"
+                                    />
+
+                                    <Label
+                                        TextColor="Black"
+                                        Grid.Column="4"
+                                        FontSize="16"
+                                        HorizontalTextAlignment="End"
+                                        VerticalTextAlignment="Center"
+                                    />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    
+
+                    <Border
+                        StrokeThickness="1"
+                        Stroke="Blue"
+                        Padding="5"
+                        StrokeShape="RoundRectangle 10"
+                        HorizontalOptions="Start">
+                        <Button
+                            Text="Add Product"
+                            TextColor="Blue"
+                            FontSize="16"
+                            BackgroundColor="Transparent"
+                            Clicked="AddItemClicked"
+                         />
+                    </Border>
+
+                </VerticalStackLayout>
+                
+            </Border>
+
+            <Grid 
+                ColumnDefinitions="*,*" 
+                ColumnSpacing="10">
+                
+                <Border
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="10"
+                    StrokeShape="RoundRectangle 15"
+                    Shadow="5,5,10,Gray"
+                    Grid.Column="0">
+
+                    <VerticalStackLayout>
+
+                        <Label
+                            Text="Salesperson Information"
+                            TextColor="Black"
+                            FontSize="22"
+                            Padding="0,0,0,10"
+                        />
+
+                        <Label
+                            Text="Salesperson ID"
+                            TextColor="Black"
+                            FontSize="18"
+                        />
+
+                        <Border
+                            StrokeThickness="1"
+                            Stroke="Gray"
+                            Padding="5"
+                            StrokeShape="RoundRectangle 10">
+                            <Entry
+                                x:Name="SalespersonID"
+                                TextColor="Black"
+                                FontSize="16"
+                                BackgroundColor="Transparent"
+                             />
+                        </Border>
+
+                    </VerticalStackLayout>
+                    
+                </Border>
+
+                <Border
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    Padding="10"
+                    StrokeShape="RoundRectangle 15"
+                    Shadow="5,5,10,Gray"
+                    Grid.Column="1">
+                    <VerticalStackLayout>
+
+                        <Label
+                            Text="Order Summary"
+                            TextColor="Black"
+                            FontSize="22"
+                            Margin="0,0,0,10"
+                        />
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            Margin="10,0">
+                            <Label
+                                Text="Subtotal"
+                                TextColor="Black"
+                                Grid.Column="0"
+                                FontSize="18"
+                                HorizontalTextAlignment="Start"
+                            />
+
+                            <Label
+                                x:Name="SubtotalLabel"
+                                Text="$0.00"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="1"
+                                HorizontalTextAlignment="End"
+                            />
+
+                        </Grid>
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            Margin="10,0">
+                            <Label
+                                Text="Tax"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start"
+                            />
+
+                            <Label
+                                x:Name="TaxLabel"
+                                Text="$0.00"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="1"
+                                HorizontalTextAlignment="End"
+                            />
+
+                        </Grid>
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            Margin="10,0">
+                            <Label
+                                Text="Shipping"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start"
+                            />
+
+                            <Label
+                                x:Name="ShippingLabel"
+                                Text="$0.00"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="1"
+                                HorizontalTextAlignment="End"
+                            />
+
+                        </Grid>
+
+                        <Border 
+                            Margin="0,5,0,5"
+                            BackgroundColor="Black" 
+                            HeightRequest="1" 
+                            HorizontalOptions="FillAndExpand" 
+                        />
+
+                        <Grid ColumnDefinitions="*,*"
+                              Margin="10,0">
+                            <Label
+                                Text="Grand Total"
+                                TextColor="Black"
+                                FontSize="18"
+                                Grid.Column="0"
+                            />      
+
+                            <Label
+                                x:Name="GrandTotalLabel"
+                                Text="$0.00"
+                                Grid.Column="1"
+                                TextColor="Black"
+                                FontSize="18"
+                                HorizontalOptions="End"
+                            />
+
+                        </Grid>
+
+                        <Button
+                            BackgroundColor="DarkOrange" 
+                            Text="Submit"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="Medium"
+                            Margin="0,15,0,0"
+                            Clicked="OnSubmitClicked"
+                        />
+
+                    </VerticalStackLayout>
+
+                </Border>
+                
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
+

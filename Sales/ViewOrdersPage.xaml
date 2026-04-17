@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.ViewOrdersPage"
+             xmlns:viewModels="clr-namespace:POPS.ViewModel"
+             BackgroundColor="#E7F2F4">
+
+    <ContentPage.BindingContext>
+        <viewModels:OrdersViewModel />
+    </ContentPage.BindingContext>
+    
+    <VerticalStackLayout
+        Padding="30,10"
+        Spacing="10"
+        >
+
+        <Grid
+            Margin="-30,-10,-30,0"
+            ColumnDefinitions="*,*"
+            BackgroundColor="LightSteelBlue"
+            Padding="10,0"
+            >
+
+            <HorizontalStackLayout
+                HorizontalOptions="Start"
+                Grid.Column="0">
+                <Button
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="Order"
+                    Clicked="OnOrderClicked"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                />
+
+                <Button
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="View Orders"
+                    Clicked="OnViewOrdersClicked"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                />
+
+                <Button
+                    x:Name="EditOrderButton"
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="Edit Order"
+                    Clicked="OnEditOrderClicked" 
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                    IsVisible="False"
+                />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto"
+                Margin="0,0,15,0"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Grid.Column="1">
+
+                <Border
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="DarkBlue"
+                    Padding="5,0">
+                    <Label
+                        VerticalOptions="Center"
+                        x:Name="SalesPersonName"
+                        Text="PlaceHolder"
+                        TextColor="White"
+                        Padding="5,0"
+                        FontAttributes="Bold"
+                    />
+                </Border>
+
+                <Picker
+                    x:Name="SettingPicker"
+                    TextColor="Transparent"
+                    BackgroundColor="Transparent"
+                    SelectedIndexChanged="OnProfileClicked"
+                    >
+                    <Picker.Items>
+                        <x:String>Profile</x:String>
+                        <x:String>Settings</x:String>
+                        <x:String>Logout</x:String>
+                    </Picker.Items>
+                </Picker>
+
+
+            </Grid>
+
+
+        </Grid>
+
+
+        <Grid ColumnSpacing="10"
+              BackgroundColor="LightBlue"
+              RowSpacing="5">
+            <Grid.Shadow>
+                <Shadow Brush="Black"
+                    Opacity="0.5"
+                    Offset="2,3"
+                    Radius="4"
+                />
+            </Grid.Shadow>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+            <Label
+                Text="OrderId"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                Grid.Column="0"
+            />
+
+            <Label
+                Text="CustomerName"
+                FontSize="14"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                TextColor="Black"
+                Grid.Column="1"
+            />
+
+            <Label
+                Text="OrderDate"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                Grid.Column="2"
+            />
+
+            <Label
+                Text="TotalAmount"
+                HorizontalTextAlignment="Center"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Grid.Column="3"
+            />
+
+            <Label
+                Text="Status"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                Grid.Column="4"
+                />
+            
+            <Label
+                Text="Address"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalTextAlignment="Center"
+                Grid.Column="5"
+                />
+                
+        </Grid>
+        <CollectionView
+            x:Name="OrdersCollectionView"
+            ItemsSource="{Binding OrdersViewModel}"
+            EmptyView="No orders found."
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout>
+                        <Grid 
+                            ColumnSpacing="10"
+                            RowSpacing="5">
+                            <Grid.Shadow>
+                                <Shadow 
+                                    Brush="Black"
+                                    Opacity="0.5"
+                                    Offset="2,3"
+                                    Radius="4"
+                                />
+                            </Grid.Shadow>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="3*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="3*" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                Text="{Binding OrderId}"
+                                FontSize="14"
+                                TextColor="Black"
+                                FontAttributes="Bold"
+                            />
+
+                            <Label
+                                Text="{Binding CustomerName}"
+                                TextColor="Black"
+                                FontSize="14"
+                                Grid.Column="1"
+                            />
+                            <Label
+                                Text="{Binding OrderDate}"
+                                FontSize="14"
+                                TextColor="Black"
+                                FontAttributes="Bold"
+                                Grid.Column="2"
+                            />
+                            <Label
+                                Text="{Binding TotalAmount}"
+                                TextColor="Black"
+                                FontSize="14"
+                                Grid.Column="3"
+                            />
+                            <Label
+                                Text="{Binding Status}"
+                                TextColor="Black"
+                                FontSize="14"
+                                Grid.Column="4"
+                            />
+                            <Label
+                                Text="{Binding Address}"
+                                TextColor="Black"
+                                FontSize="14"
+                                Grid.Column="5"
+                            />
+
+                        </Grid>
+
+                        <CollectionView
+                            x:Name="OrdersDetailHidden"
+                            IsVisible="False">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <HorizontalStackLayout>
+                                        <Label
+                                            Text="{Binding OrdersList}"
+                                            FontSize="12"
+                                            TextColor="DarkBlue"
+                                            Padding="0,0,10,0"
+                                        />
+                                        <Label
+                                            Text="{Binding Quantity}"
+                                            FontSize="12"
+                                            TextColor="DarkBlue"
+                                        />
+                                    </HorizontalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        
+                    </VerticalStackLayout>
+                    
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

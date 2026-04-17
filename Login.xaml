@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.Login"
+             BackgroundColor="#E7F2F4">
+
+    <VerticalStackLayout
+        Padding="10,30"
+        Spacing="10">
+
+        <Label
+            Text="POPS"
+            FontFamily="League Gothic"
+            TextColor="Black"
+            FontSize="48"
+            HorizontalTextAlignment="Center"
+        />
+
+        <Label
+            Text="LogIn"
+            FontFamily="League Gothic"
+            FontAttributes="Bold"
+            TextColor="Black"
+            FontSize="28"
+            HorizontalTextAlignment="Center"
+        />
+
+        <Label
+            Text="Email"
+            TextColor="Black"
+            FontSize="14"
+            />
+
+        <Border
+            Stroke="Black"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 15">
+
+            <Entry
+                x:Name="EmailEntry"
+                TextColor="Black"
+            />
+
+        </Border>
+
+        <Label
+            Text="Password"
+            TextColor="Black"
+            FontSize="14"
+            />
+
+        <Border
+            Stroke="Black"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 15">
+            
+            <Entry
+                x:Name="PasswordEntry"
+                TextColor="Black"
+                IsPassword="True"
+            />
+        </Border>
+
+        <HorizontalStackLayout>
+
+            <CheckBox
+                x:Name="ShowPasswordCheckBox"
+                IsChecked="False"
+                CheckedChanged="OnShowPasswordChanged"
+            />
+
+            <Label
+                Text="Show Password"
+                VerticalOptions="Center"
+                TextColor="Black"
+            />
+
+        </HorizontalStackLayout>
+
+        <Button
+            Text="Login"
+            BackgroundColor="#007ACC"
+            TextColor="White"
+            FontSize="20"
+            FontAttributes="Bold"
+            FontFamily="League Gothic"
+            HorizontalOptions="Center"
+            Padding="20,5"
+            Clicked="OnLoginButtonClicked"
+        />
+
+        <Label
+            x:Name="ErrorMess"
+            TextColor="Red"
+            />
+
+    </VerticalStackLayout>
+</ContentPage>

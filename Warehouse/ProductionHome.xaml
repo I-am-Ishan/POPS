@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:POPS.ViewModel"
+             x:Class="POPS.ProductionHome"
+             BackgroundColor="#E7F2F4">
+
+    <ContentPage.BindingContext>
+        <viewModels:ProductionHomeViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Margin="30,10" Spacing="10">
+
+            <Grid Margin="-30,-10"
+                  BackgroundColor="LightSteelBlue"
+                  ColumnDefinitions="*,Auto">
+
+                <HorizontalStackLayout Padding="10,0" Spacing="1">
+
+                    <Button Text="Production Orders"
+                            BackgroundColor="LightBlue"
+                            Clicked="OnProductionOrdersClicked" />
+
+                    <Button Margin="5,0"
+                            Text="Raw Materials"
+                            BackgroundColor="LightBlue"
+                            Clicked="OnRawMaterialsClicked"/>
+
+                    <Button 
+                        Margin="5,0"
+                        Text="Shipping"
+                        BackgroundColor="LightBlue"
+                        Clicked="OnShippingClicked" 
+                    />
+
+                </HorizontalStackLayout>
+
+                <Grid 
+                    ColumnDefinitions="*,Auto"
+                    Margin="0,0,15,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center"
+                    Grid.Column="1">
+
+                    <Border 
+                        StrokeShape="RoundRectangle 15"
+                        BackgroundColor="DarkBlue"
+                        Padding="5,0">
+                        
+                        <Label 
+                            Text="{Binding UserName}"
+                            TextColor="White"
+                            Padding="5,0"
+                            FontAttributes="Bold"
+                        />
+                        
+                    </Border>
+
+                    <Picker
+                        x:Name="SettingPicker"
+                        TextColor="Transparent"
+                        BackgroundColor="Transparent"
+                        SelectedIndexChanged="OnProfileClicked"
+                        >
+                        <Picker.Items>
+                            <x:String>Profile</x:String>
+                            <x:String>Settings</x:String>
+                            <x:String>Logout</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+                
+            </Grid>
+
+            <Label 
+                Text="PRODUCTION"
+                FontSize="Large"
+                TextColor="Black"
+                FontAttributes="Bold" 
+            />
+
+            <Line 
+                Margin="0,-10,0,0"
+                  Stroke="Black"
+                  StrokeThickness="1" 
+            />
+
+            <VerticalStackLayout 
+                Padding="20" 
+                BackgroundColor="White">
+
+                <HorizontalStackLayout 
+                    Spacing="10">
+                    <Border 
+                        Stroke="Black"
+                        MinimumWidthRequest="200"
+                        StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1">
+                        <Entry 
+                            Placeholder="Search..."
+                            TextColor="Black"
+                            Text="{Binding SearchText}" 
+                        />
+                        
+                    </Border>
+
+                    <Button 
+                        Text="Search"
+                        BackgroundColor="Orange"
+                        Command="{Binding SearchCommand}" 
+                    />
+                    
+                </HorizontalStackLayout>
+
+                <Grid 
+                    Margin="0,10,0,0"
+                    BackgroundColor="LightSteelBlue"
+                    Padding="0,5"
+                    ColumnSpacing="5">
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        
+                    </Grid.ColumnDefinitions>
+
+                    <Label 
+                        Text="Order_ID" Grid.Column="0"
+                        HorizontalOptions="Center"
+                        FontAttributes="Bold" 
+                    />
+
+                    <Label 
+                        Text="OrderDate" Grid.Column="1"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold" 
+                    />
+
+                    <Label 
+                        Text="Product_ID" Grid.Column="2"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold" 
+                    />
+
+                    <Label 
+                        Text="Quantity" Grid.Column="3"
+                        HorizontalOptions="Center"
+                        FontAttributes="Bold" 
+                    />
+                    
+                </Grid>
+
+                <CollectionView 
+                    ItemsSource="{Binding ProductionDetails}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid 
+                                ColumnSpacing="5">
+                                
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Label 
+                                    Text="{Binding Order_ID}"
+                                    Grid.Column="0"
+                                    HorizontalOptions="Center"
+                                    FontAttributes="Bold" 
+                                />
+
+                                <Label 
+                                    Text="{Binding OrderDate}"
+                                    Grid.Column="1"
+                                    HorizontalOptions="Center" 
+                                />
+
+                                <Label 
+                                    Text="{Binding Product_ID}"
+                                    Grid.Column="2"
+                                    HorizontalOptions="Center" 
+                                />
+
+                                <Label 
+                                    Text="{Binding Quantity}"
+                                    Grid.Column="3"
+                                    HorizontalOptions="Center" 
+                                />
+
+                                <Button
+                                    Grid.Column="4"
+                                    Text="Completed"
+                                    BackgroundColor="LightBlue"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CompleteOrderCommand}"
+                                    CommandParameter="{Binding .}" 
+                                />
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        
+    </ScrollView>
+</ContentPage>

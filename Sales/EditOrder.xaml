@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="POPS.EditOrder"
+             BackgroundColor="#E7F2F4">
+    <VerticalStackLayout
+            Padding="30,10"
+            Spacing="25">
+
+        <Grid
+                Margin="-30,-10"
+                ColumnDefinitions="*,*"
+                BackgroundColor="LightSteelBlue">
+
+            <HorizontalStackLayout
+                    HorizontalOptions="Start"
+                    Grid.Column="0">
+                <Button
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="Order"
+                    Clicked="OnOrderClicked"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                />
+
+                <Button
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="View Orders"
+                    Clicked="OnViewOrdersClicked"
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                />
+
+                <Button
+                    x:Name="EditOrderButton"
+                    BorderColor="LightBlue"
+                    BorderWidth="1"
+                    Text="Edit Order"
+                    Clicked="OnEditOrderClicked" 
+                    TextColor="Black"
+                    BackgroundColor="Transparent"
+                    IsVisible="False"
+                />
+            </HorizontalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto"
+                Margin="0,0,15,0"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Grid.Column="1">
+
+                <Border
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="DarkBlue"
+                    Padding="5,0">
+                    <Label
+                        VerticalOptions="Center"
+                        x:Name="SalesPersonName"
+                        Text="PlaceHolder"
+                        TextColor="White"
+                        Padding="5,0"
+                        FontAttributes="Bold"
+                    />
+                </Border>
+
+                <Picker
+                    x:Name="SettingPicker"
+                    TextColor="Transparent"
+                    BackgroundColor="Transparent"
+                    SelectedIndexChanged="OnProfileClicked"
+                    >
+                    <Picker.Items>
+                        <x:String>Profile</x:String>
+                        <x:String>Settings</x:String>
+                        <x:String>Logout</x:String>
+                    </Picker.Items>
+                </Picker>
+
+
+            </Grid>
+        </Grid>
+        <HorizontalStackLayout
+            HorizontalOptions="Start"
+            Spacing="10">
+
+            <Border
+                Stroke="Black"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 15">
+                <Entry
+                    x:Name="OrderSearchEntry"
+                    Placeholder="Search Orders"
+                />
+            </Border>
+
+            <Button
+                Text="Search"
+                BackgroundColor="Orange"
+                TextColor="White"
+                FontSize="14"
+                FontAttributes="Bold"
+                FontFamily="League Gothic"
+                HorizontalOptions="Center"
+                Padding="20,5"
+                Clicked="OnSearchButtonClicked"
+            />
+        </HorizontalStackLayout>
+        
+
+        <CollectionView
+            x:Name="OrdersList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout
+                        Padding="10"
+                        BackgroundColor="White"
+                        Margin="0,0,0,10">
+                        
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <FormattedString.Spans>
+                                        <Span 
+                                            Text="Order ID: " 
+                                            TextColor="Black"
+                                            FontAttributes="Bold" 
+                                            FontSize="16"/>
+                                        <Span 
+                                            x:Name="OrderIDInfo"
+                                            TextColor="Black"
+                                            Text="{Binding OrderId}" 
+                                            FontSize="16"/>
+                                    </FormattedString.Spans>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <FormattedString.Spans>
+                                        <Span 
+                                            Text="Order Date: " 
+                                            TextColor="Black"
+                                            FontAttributes="Bold" 
+                                            FontSize="16"/>
+                                        <Span 
+                                            Text="{Binding OrderDate}" 
+                                            TextColor="Black"
+                                            FontSize="16"/>
+                                    </FormattedString.Spans>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Border
+                            StrokeShape="RoundRectangle 15"
+                            HorizontalOptions="End"
+                            x:Name="StausColor">
+                            <Label
+                                VerticalOptions="Center"
+                                Text="{Binding Status}"
+                                TextColor="Black"
+                                Padding="5,0"
+                                FontAttributes="Bold"
+                            />
+                        </Border>
+
+                        <CollectionView
+                            x:Name="OrderLinesList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <VerticalStackLayout>
+                                        <Grid
+                                            ColumnDefinitions="*,auto"
+                                            ColumnSpacing="5">
+                            
+                                            <Label
+                                                x:Name="ProductIDInfo"
+                                                Text="{Binding ProductId}"
+                                                TextColor="Black"
+                                                FontAttributes="Bold" 
+                                                FontSize="16"
+                                            />
+
+                                            <Label
+                                                Text="{Binding Quantity}"
+                                                TextColor="Black"
+                                                FontSize="16"
+                                                Grid.Column="1"
+                                                />
+
+                                            <Label
+                                                Text="{Binding UnitPrice}"
+                                                FontSize="16"
+                                                TextColor="Black"
+                                                Grid.Column="2"
+                                                />
+
+                                            <Label
+                                                Text="{Binding LinePrice}"
+                                                TextColor="Black"
+                                                FontSize="16"
+                                                Grid.Column="3"
+                                                />
+
+                                            <Button
+                                                x:Name="EditLineButton"
+                                                Text="Edit"
+                                                BackgroundColor="Orange"    
+                                                TextColor="Black"
+                                                FontSize="14"
+                                                Clicked="OnEditLineClicked"
+                                                Grid.Column="4"
+                                                />
+                                        </Grid>
+
+                                        <Grid
+                                            x:Name="EditLineGrid"
+                                            IsVisible="False"
+                                            ColumnDefinitions="*,auto"
+                                            ColumnSpacing="5">
+
+                                            <Label
+                                                Grid.Column="0"
+                                            />
+
+                                            <Entry
+                                                HorizontalOptions="Center"
+                                                Text="{Binding Quantity}"
+                                                FontSize="16"
+                                                Grid.Column="1"
+                                                />
+
+                                            <Label
+                                                HorizontalOptions="Center"
+                                                Text="{Binding UnitPrice}"
+                                                FontSize="16"
+                                                Grid.Column="2"
+                                                />
+
+                                            <Label
+                                                HorizontalOptions="Center"
+                                                Text="{Binding LinePrice}"
+                                                FontSize="16"
+                                                Grid.Column="3"
+                                                />
+
+                                            <VerticalStackLayout
+                                                Grid.Column="4"
+                                                Spacing="5">
+                                                <Button
+                                                    Text="Update"
+                                                    BackgroundColor="Green"    
+                                                    TextColor="White"
+                                                    FontSize="14"
+                                                    Clicked="OnSaveLineClicked"
+                                                />
+                                                <Button
+                                                    Text="Delete"
+                                                    BackgroundColor="Red"    
+                                                    TextColor="White"
+                                                    FontSize="14"
+                                                    Clicked="OnDeleteLineClicked"
+                                                />
+                                            </VerticalStackLayout>
+                                        </Grid>
+
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        
+                        
+                        
+                        <Label>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <FormattedString.Spans>
+                                        <Span 
+                                            Text="Total : " 
+                                            FontAttributes="Bold" 
+                                            TextColor="Black"
+                                            FontSize="16"/>
+                                        <Span 
+                                            Text="{Binding TotalAmount}" 
+                                            TextColor="Black"
+                                            FontSize="16"/>
+                                    </FormattedString.Spans>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button
+            Text ="Delete Order"
+            BackgroundColor="Red"    
+            TextColor="White"
+            FontSize="14"
+            Clicked="OnDeleteOrderClicked"
+        />
+    </VerticalStackLayout>
+</ContentPage>
